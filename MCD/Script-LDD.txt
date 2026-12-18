@@ -1,0 +1,54 @@
+Sub Create_Tables()
+
+DoCmd.RunSQL "CREATE TABLE JOUEUR(" & _
+   "id_joueur COUNTER," & _
+   "nom VARCHAR(60)," & _
+   "prenom VARCHAR(60)," & _
+   "numero_licence VARCHAR(20) NOT NULL," & _
+   "date_naissance DATE," & _
+   "taille INT," & _
+   "poids DECIMAL(5,1)," & _
+   "statut VARCHAR(10)," & _
+   "PRIMARY KEY(id_joueur)," & _
+   "UNIQUE(numero_licence)" & _
+");"   
+
+DoCmd.RunSQL "CREATE TABLE COMMENTAIRE(" & _
+   "id_commentaire COUNTER," & _
+   "contenu VARCHAR(500)," & _
+   "date_creation DATETIME," & _
+   "id_joueur INT NOT NULL," & _
+   "PRIMARY KEY(id_commentaire)," & _
+   "FOREIGN KEY(id_joueur) REFERENCES JOUEUR(id_joueur)" & _
+");"   
+
+DoCmd.RunSQL "CREATE TABLE RENCONTRE(" & _
+   "id_rencontre COUNTER," & _
+   "date_heure DATETIME," & _
+   "adversaire VARCHAR(100)," & _
+   "adresse_stade VARCHAR(255)," & _
+   "score_equipe INT," & _
+   "score_adverse INT," & _
+   "a_domicile LOGICAL," & _
+   "PRIMARY KEY(id_rencontre)" & _
+");"   
+
+DoCmd.RunSQL "CREATE TABLE UTILISATEUR(" & _
+   "id_utilisateur COUNTER," & _
+   "login VARCHAR(50)," & _
+   "mot_de_passe_hash VARCHAR(255)," & _
+   "PRIMARY KEY(id_utilisateur)" & _
+");"   
+
+DoCmd.RunSQL "CREATE TABLE PARTICIPER(" & _
+   "id_joueur INT," & _
+   "id_rencontre INT," & _
+   "titulaire LOGICAL," & _
+   "poste VARCHAR(30)," & _
+   "evaluation INT," & _
+   "PRIMARY KEY(id_joueur, id_rencontre)," & _
+   "FOREIGN KEY(id_joueur) REFERENCES JOUEUR(id_joueur)," & _
+   "FOREIGN KEY(id_rencontre) REFERENCES RENCONTRE(id_rencontre)" & _
+");"   
+
+End Sub
